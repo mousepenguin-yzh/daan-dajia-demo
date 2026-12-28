@@ -126,9 +126,9 @@ const sites=[
 ];
 // 管線依實際展示方向排列，主幹分段水量不重複加總
 const pipes={
- reservoir:['M155 148V270H322',blue],
- west:['M322 270H520',blue],
- liyu:['M322 270V394',blue],
+ reservoir:['M155 148V270H375',blue],
+ west:['M375 270H520',blue],
+ liyu:['M520 325H322V394',blue],
  east:['M1250 199V270H1190H966',green],
  middle:['M966 270H750',green],
  canal1:['M750 270H605V175',green],
@@ -148,18 +148,18 @@ pipes.across=['M520 270H605H750H966H1190',green];
 const buttons=[...document.querySelectorAll('nav button')].slice(0,3);
 // 以 V4 的管段關係定位，非地理座標。既有計價點依場站彙整。
 const meters=[
- ['B-FM1',251,270,251,299,'鯉魚潭水庫第二原水管，位於水庫至各分支之間。'],
- ['G-FM2',322,303,390,306,'第二原水管通往鯉魚潭淨水場分水井的支線。'],
- ['G-FM4',465,354,465,384,'大甲溪輸水管通往鯉魚潭淨水場快混池的支線。'],
- ['G-FM1',562,325,500,303,'由鯉魚潭第二原水管接入后里第一淨水場的北側進水管。'],
- ['G-FM3',750,315,803,295,'由大甲溪輸水管接入后里第一淨水場的南側進水管。'],
+ ['B-FM1',375,270,355,299,'鯉魚潭水庫第二原水管，位於水庫至各分支之間。'],
+ ['G-FM2',395,325,446,298,'第二原水管通往鯉魚潭淨水場分水井的支線。'],
+ ['G-FM4',366,384,440,389,'大甲溪輸水管通往鯉魚潭淨水場快混池的支線。'],
+ ['G-FM1',560,325,470,349,'第二原水管分往后里第一淨水場受水池的支管，位於分水井支線分出後。'],
+ ['G-FM3',750,348,809,376,'大甲溪輸水管通往后里第一淨水場受水池的支管，與快混池支線分開計量。'],
  ['E-FM1',605,211,548,207,'大甲溪輸水管分往后里圳的支線。'],
  ['A-FM2',887,270,905,304,'大甲溪輸水管，位於內埔圳分流後、后里端分流前。'],
  ['F-FM1',966,211,901,199,'大甲溪輸水管分往內埔圳的支線。'],
- ['A-FM1',1104,270,1104,301,'石岡壩往后里方向的輸水幹管，位於內埔圳分流前。'],
+ ['A-FM1',1104,270,1104,301,'大甲溪輸水幹管，位於豐原淨水場分流後、內埔圳分流前。'],
  ['C-FM1',1190,349,1126,362,'大甲溪輸水管通往豐原淨水場匯流井的支線。'],
  ['鯉魚潭既有計價點',95,251,44,251,'第一原水管通往鯉魚潭淨水場的既有計價流量計。','計價'],
- ['豐原既有計價點',1235,405,1315,444,'豐原一場、二場各期及備載場的既有計價流量計，圖上合併為一處。','計價 ×4']
+ ['豐原既有計價點',1235,405,1315,444,'豐原一場、二場一期、二場二期及備載場的既有計價流量計，圖上合併為一處。','計價 ×4']
 ];
 let meterMode=false;
 function drawMeters(){
@@ -229,10 +229,10 @@ function show(i){
  paths+='<path class="pipe trace" pathLength="1" stroke-dasharray="1" style="animation-delay:'+delay+'s;filter:drop-shadow(0 0 6px '+w+'88)" stroke="'+w+'" stroke-width="11" d="'+d+'"/><path class="pipe run" style="animation-delay:'+(delay+.35)+'s" stroke="#fff" opacity=".84" stroke-dasharray="10 46" stroke-width="4" d="'+d+'"/>';
  marks+='<g style="animation-delay:'+(delay+.22)+'s" transform="translate('+x+' '+y+')"><rect x="-46" y="-21" width="92" height="42" rx="12" fill="'+w+'"/><text class="amt" x="10" y="10">'+n+'</text><path transform="translate(-27 0) rotate('+a+')" d="M-8-10L9 0-8 10Z" fill="#092038"/></g>';
  }
- for(const [x,y] of [[322,270],[520,270],[605,270],[750,270],[966,270],[1190,270]])paths+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="white" stroke="#264a60" stroke-width="4"/>';
+ for(const [x,y] of [[520,325],[520,270],[605,270],[750,270],[966,270],[1190,270]])paths+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="white" stroke="#264a60" stroke-width="4"/>';
  $('routes').innerHTML=paths;
  $('marks').innerHTML=marks;
- if(meterMode)$('routes').insertAdjacentHTML('beforeend','<path class="pipe" stroke="#27e4bf" stroke-width="5" opacity=".6" d="M750 362H691M659 362H574V354H366V410"/><path class="pipe" stroke="#091d30" stroke-width="11" d="M691 362Q675 336 659 362"/><path class="pipe" stroke="#27e4bf" stroke-width="5" d="M691 362Q675 336 659 362"/>');
+ if(meterMode)$('routes').insertAdjacentHTML('beforeend','<path class="pipe" stroke="#27e4bf" stroke-width="5" opacity=".6" d="M750 305H710V362H691M659 362H610V368H366V410"/><path class="pipe" stroke="#091d30" stroke-width="11" d="M691 362Q675 336 659 362"/><path class="pipe" stroke="#27e4bf" stroke-width="5" d="M691 362Q675 336 659 362"/><circle cx="750" cy="305" r="7" fill="white" stroke="#264a60" stroke-width="4"/>');
  drawMeters();
 }
 buttons.forEach((b,i)=>b.onclick=()=>show(i));
