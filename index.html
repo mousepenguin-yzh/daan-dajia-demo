@@ -149,7 +149,7 @@ const pipes={
 };
 const examples=[
  {title:'增供目標 25.5 萬噸／日',story:'大甲溪水量充裕時可北送，高濁度時由鯉魚潭水庫南送支援。',active:[],flows:[]},
- {title:'北送算例 100 萬噸／日',story:'內埔圳 20、后里圳 60 均取設計最大量，另假設后一場 20。實際配水依水情及需求調整，並無保證供水量。',active:[3,4,5,7],
+ {title:'北送算例 100 萬噸／日',story:'后一場 20 為常態供水量。內埔圳 20、后里圳 60 採設計最大量，兩圳實際配水依水情及需求調整。',active:[3,4,5,7],
  flows:[['east',100,1143,230,180],['canal2',20,1027,212,-90],['middle',80,821,235,180],['canal1',60,694,231,180],['hou',20,808,335,90]]},
  {title:'南送算例 60 萬噸／日',story:'水理計算假設后一場分取 20，另送豐原場 40。實際分配依水情、需求與設施處理能力調整。',active:[0,7,8,9],
  flows:[['reservoir',60,217,211,90],['west',60,426,233,0],['houBlue',20,660,297,0],['across',40,821,235,0],['feng',40,1250,310,90]]}
@@ -157,8 +157,8 @@ const examples=[
 pipes.across=['M520 270H605H750H966H1190',green];
 const guidance=[
  {...examples[0],story:'大甲溪水量充裕時可北送，高濁度時可由鯉魚潭南送支援。增供目標與每日實際配水量不同。'},
- {title:'北送調度原則',story:'兩溪水權分開管理。大甲溪優先考量內埔圳需求，餘水先替代鯉魚潭水庫出水。仍有餘水時，才視水情跨流域支援大安溪的后里圳。',
- active:[0,3,4,5,6,7],flows:[['east'],['canal2'],['middle'],['toLiyu'],['canal1']]},
+ {title:'北送調度原則',story:'后里第一淨水場常態供水 20 萬噸／日，不受供灌期影響。兩溪水權分開管理，供灌期優先供內埔圳，餘水先減少鯉魚潭水庫出水，再有餘水才支援后里圳。',
+ active:[0,3,4,5,6,7],flows:[['east'],['canal2'],['middle'],['hou'],['toLiyu'],['canal1']]},
  {title:'南送支援',story:'鯉魚潭水庫優先供應鯉魚潭淨水場，視需要也可分供后里第一淨水場。大甲溪高濁度影響取水時，可經聯通管南送支援豐原淨水場。',
  active:[0,6,7,8,9],flows:[['reservoir'],['west'],['split'],['liyu'],['toHou'],['across'],['feng']]}
 ];
@@ -219,7 +219,7 @@ function show(i){
  $('example').setAttribute('aria-pressed',exampleMode);
  $('units').textContent=exampleMode?'假設流量（萬噸／日）':i===1?'虛線表示有餘水才支援':'實際供水依水情調整';
  const note=exampleMode?(i===1?'水理算例（萬噸／日）｜兩圳採設計最大量，非保證配水量':'水理算例（萬噸／日）｜假設分配，非實際調度量'):
-  i===1?'原則上先供內埔圳 → 餘水供鯉魚潭淨水場 → 再有餘水才支援后里圳':'南送示意｜優先供鯉魚潭淨水場，視需要分供后里第一淨水場';
+  i===1?'供灌期｜優先供內埔圳 → 餘水供鯉魚潭淨水場 → 再有餘水才供后里圳':'南送示意｜優先供鯉魚潭淨水場，視需要分供后里第一淨水場';
  $('caption').innerHTML=i?'<rect x="382" y="5" width="708" height="39" rx="12" fill="'+(exampleMode?'#493517':'#123849')+'"/><text x="736" y="32" style="font-size:20px;stroke:none;fill:'+(exampleMode?'#ffdc94':'#98f5eb')+'">'+note+'</text>':'';
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  $('topic').textContent=s.title;$('story').textContent=s.story;$('count').textContent='0'+(i+1)+' / 03';
@@ -230,10 +230,10 @@ function show(i){
  '引取大安溪水，經越域引水系統補充鯉魚潭水庫。',
  '位於大甲溪上游，蓄存水源並調節下游流量。',
  '石岡壩可引取大甲溪水北送，可分配水量隨水情及用水需求變動。',
- '后里圳屬大安溪灌區。若以大甲溪水支援，須在供應內埔圳、支援鯉魚潭淨水場後仍有餘水，並考量大甲溪水權。'+(exampleMode&&i===1?'本例 60 萬噸／日為設計最大量。':''),
- '內埔圳屬大甲溪灌區，原則上優先供應，實際需求通常低於設計最大量。'+(exampleMode&&i===1?'本例按設計最大量 20 萬噸／日計算。':''),
+ '后里圳屬大安溪灌區。供灌期間若以大甲溪水支援，須在供應內埔圳、支援鯉魚潭淨水場後仍有餘水，並考量大甲溪水權。'+(exampleMode&&i===1?'本例 60 萬噸／日為設計最大量。':''),
+ '內埔圳屬大甲溪灌區，供灌期優先供應，實際需求通常低於設計最大量。'+(exampleMode&&i===1?'本例按設計最大量 20 萬噸／日計算。':''),
  i===2&&!exampleMode?'南送時優先供應鯉魚潭淨水場。圖中第二原水管經 G-FM2 將原水送至分水井。':'第一、第二原水管分別進場。北送水可經 G-FM4 送至快混池，替代部分水庫供水，讓水庫保留蓄水。',
- i===2&&!exampleMode?'第二原水管優先供應鯉魚潭淨水場，也可視需要經 G-FM1 分供后里第一淨水場。':'后里第一淨水場可由石岡壩或鯉魚潭水庫供水，與后里圳的農業用水不同。受水量依調度而定。',
+ i===1?'大甲溪北送時，無論是否為供灌期，均經 G-FM3 常態供應后里第一淨水場每日 20 萬噸。此為公共給水，與后里圳灌溉用水分開。':i===2&&!exampleMode?'第二原水管優先供應鯉魚潭淨水場，也可視需要經 G-FM1 分供后里第一淨水場。':'后里第一淨水場可由石岡壩或鯉魚潭水庫供水，與后里圳的農業用水不同。受水量依調度而定。',
  '大甲溪高濁度時，可由鯉魚潭南送支援豐原淨水場。實際受水量視水情與處理能力調整。',
  '大甲溪高濁度原水先經初步沉澱，再送至豐原淨水場。'
  ];
@@ -251,6 +251,9 @@ function show(i){
  let [d,c]=pipes[key];
  paths+='<path class="pipe" stroke="'+c+'" opacity="'+(i ? .22 : 1)+'" stroke-width="8" d="'+d+'"/>';
  }
+ if(i===1&&!exampleMode){
+  marks='<path d="M756 337H774" stroke="#67ead8" stroke-width="2"/><rect x="774" y="324" width="202" height="32" rx="10" fill="#103844" stroke="#54ddc5"/><text x="875" y="347" style="stroke:none;fill:#97ffea;font-size:19px">常態供水 20 萬噸／日</text>';
+ }
  const southBranches={split:['M520 270V325',blue],toHou:['M520 325H675V403',blue]};
  const branchTail='H710V357H691Q675 331 659 357H366V410';
  const support=i===1&&!exampleMode;
@@ -261,8 +264,8 @@ function show(i){
   paths+='<path class="pipe" stroke="'+green+'" stroke-width="6" stroke-dasharray="11 10" d="'+pipes.canal1[0]+'"/>';
   continue;
  }
- const delay=({east:0,middle:.4,canal2:.4,toLiyu:.8,canal1:.8,hou:.8,reservoir:0,west:.4,split:.8,liyu:1.2,toHou:1.7,houBlue:.8,across:.8,feng:1.2})[key];
- const [d,c]=key==='toLiyu'?['M750 270V305'+branchTail,green]:(southBranches[key]??pipes[key]),w=key==='hou'&&i===2?blue:c;
+ const delay=({east:0,middle:.4,canal2:.4,toLiyu:1.2,canal1:.8,hou:.8,reservoir:0,west:.4,split:.8,liyu:1.2,toHou:1.7,houBlue:.8,across:.8,feng:1.2})[key];
+ const [d,c]=key==='toLiyu'?['M750 305'+branchTail,green]:(southBranches[key]??pipes[key]),w=key==='hou'&&i===2?blue:c;
  paths+='<path class="pipe trace" pathLength="1" stroke-dasharray="1" style="animation-delay:'+delay+'s;filter:drop-shadow(0 0 6px '+w+'88)" stroke="'+w+'" stroke-width="11" d="'+d+'"/><path class="pipe run" style="animation-delay:'+(delay+.35)+'s" stroke="#fff" opacity=".84" stroke-dasharray="10 46" stroke-width="4" d="'+d+'"/>';
  if(!exampleMode)continue;
  const half=key==='houBlue'?40:46;
