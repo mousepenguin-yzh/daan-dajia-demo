@@ -58,10 +58,39 @@ footer{background:#0e293e;border-top:1px solid #2e5168;font-weight:400;font-size
 @keyframes flow{0%{opacity:.9;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:-56}}
 }
 .paused .run{animation:none;opacity:0}.paused .trace,.paused #marks g{animation:none}#meters>g>path{stroke:#89afc4} #meters>g>g:last-child rect{stroke-width:1.25}
+#zoom,#restore,#notice{display:none}
+@media (any-pointer:coarse) and (max-width:1100px), (max-width:600px), (max-height:500px) and (max-width:1050px){
+ body{overflow:auto;display:block;min-height:100vh;min-height:100dvh;background:#091d30}
+ main{width:100%;container-type:normal;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ header{display:block;height:auto;padding:14px 12px 10px}
+ small,#hint,#count{display:none}h1{font-size:20px;margin:0 0 12px}
+ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ button,#toggle,#pause,#full,#zoom,#restore{line-height:1.2;font-family:inherit;font-size:clamp(12px,3.55vw,16px);font-weight:600;padding:6px 1px;min-height:42px;width:auto;margin:0;border:1px solid #35536a;border-radius:8px;background:#10293e;color:#d4e9f6;white-space:nowrap}
+ #full{grid-row:1;grid-column:1/-1;font-size:17px;background:#62edd7;color:#052339;border:0;min-height:48px}
+ #zoom{display:block}#pause[hidden]{display:none}#toggle:has(+ #pause[hidden]){grid-column:span 2}
+ #chart{overflow:auto;overscroll-behavior-x:contain}#chart svg{width:100%;height:auto}
+ #chart.big svg{width:max(165%,850px);max-width:none}
+ aside{font-size:12px;padding:10px 12px;gap:8px 12px;height:auto;flex-wrap:wrap;justify-content:center}aside span{gap:5px}i{width:17px;border-top-width:3px}
+ footer{height:auto;display:block;padding:14px 16px;font-size:16px;line-height:1.55}strong{display:block;border:none;font-size:19px;margin-bottom:5px}#story{display:block}
+ #notice:not(:empty){display:block;background:#173b52;color:#fff;padding:7px 12px;font-size:14px}
+ #nodes text{font-weight:600} #chart.big{max-height:58dvh} .expanded #chart.big{max-height:none}
+ @media (orientation:landscape){
+ header{padding:3px 5px;position:sticky;top:0;z-index:3;background:#091d30}header>div{display:none}nav{display:flex;gap:4px;overflow-x:auto} .expanded #notice{position:fixed;bottom:20%;left:50%;transform:translateX(-50%);border-radius:8px;pointer-events:none;z-index:5;white-space:nowrap}
+ nav button,#full,#toggle,#pause,#zoom{font-size:clamp(12px,1.8vw,16px);flex:auto;min-height:36px;padding:4px 5px}#full{order:-1}#pause{flex:0 0 38px}
+ aside{padding:4px 6px;font-size:11px;gap:4px 12px}footer{display:flex;padding:6px 12px;font-size:14px;gap:12px}strong{font-size:15px;margin:0;padding:0}
+ .expanded main{height:100dvh;display:flex;flex-direction:column}
+ .expanded #chart{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .expanded #chart:not(.big) svg{height:100%;width:100%}
+ .expanded aside{display:none}.expanded footer{max-height:24dvh;overflow:auto}
+ .expanded.focus header,.expanded.focus footer,.expanded.focus #notice{display:none}
+ .expanded.focus #restore{display:block;position:fixed;right:8px;bottom:4px;padding:4px 9px;min-height:30px;font-size:12px;z-index:4;background:#10293ee8}
+ @media(max-height:310px){.expanded footer{font-size:12px;padding:3px 8px}.expanded strong{font-size:13px}}
+ }
+}
 </style>
 <main>
 <header><div><small><b>≋</b> 水源調度示意</small><h1>大安大甲溪聯合運用</h1></div>
-<nav aria-label="調度情境"><button>系統總覽</button><button id="north">大甲溪北送</button><button id="south">鯉魚潭南送</button><button id="toggle" title="流量計位置（M）" aria-pressed="false">顯示流量計</button><button id="pause" aria-label="暫停水流" title="暫停水流">Ⅱ</button><button id="full" title="全螢幕（F）" aria-label="全螢幕">⛶</button></nav></header>
+<nav aria-label="調度情境"><button>系統總覽</button><button id="north">大甲溪北送</button><button id="south">鯉魚潭南送</button><button id="toggle" title="流量計位置（M）" aria-pressed="false">顯示流量計</button><button id="pause" aria-label="暫停水流" title="暫停水流">Ⅱ</button><button id="full" title="全螢幕（F）" aria-label="全螢幕">⛶</button><button id="zoom">放大圖面</button></nav></header><div id="notice" role="status"></div><button id="restore">顯示操作列</button><div id="chart">
 <svg viewBox="0 0 1440 560" role="group" aria-label="左側為北，右側為南。鯉魚潭水庫與石岡壩透過聯通管支援灌溉及淨水場。">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dff0f3"/><stop offset=".45" stop-color="#f7fbfb"/><stop offset="1" stop-color="#f2f8f9"/></linearGradient>
@@ -76,7 +105,7 @@ footer{background:#0e293e;border-top:1px solid #2e5168;font-weight:400;font-size
 <g id="nodes"></g>
 <g transform="translate(730 507)"><rect x="-98" y="-22" width="196" height="45" rx="22" fill="#16415b"/><path fill="#8cdef3" d="M-59-14Q-79 11-59 13Q-39 11-59-14"/><text x="18" y="8" style="fill:white;stroke:none;font-size:22px">公共給水</text></g>
 <text id="hint" x="292" y="545" style="font-size:17px;fill:#8caec4">點選設施查看說明　｜　方向鍵切換情境</text><g id="marks"></g><g id="meters"></g>
-</svg>
+</svg></div>
 <aside><span><i></i>既有管線</span><span><i style="border-color:#27e4bf"></i>大甲溪輸水管</span><span><i style="border-color:#509fff"></i>鯉魚潭第二原水管</span><span>設計水量（萬噸／日）</span><span>← 北　南 →</span></aside>
 <footer aria-live="polite"><strong id="topic"></strong><span id="story"></span><span id="count"></span></footer>
 </main>
@@ -207,16 +236,54 @@ function show(i){
  drawMeters();
 }
 buttons.forEach((b,i)=>b.onclick=()=>show(i));
-$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('請用瀏覽器的全螢幕模式（F11）')}};
+const mobile=matchMedia('(any-pointer:coarse) and (max-width:1100px), (max-width:600px), (max-height:500px) and (max-width:1050px)'),wide=matchMedia('(orientation: landscape)'),root=document.documentElement,chart=$('chart');
+let fallback=false,locked=false,sessionHint=false;
+function resetZoom(big=false){
+ chart.classList.toggle('big',big);
+ $('zoom').textContent=big?'還原圖面':'放大圖面';
+ chart.scrollLeft=big?(chart.scrollWidth-chart.clientWidth)/2:0;
+ chart.scrollTop=big?(chart.scrollHeight-chart.clientHeight)/2:0;
+}
+$('zoom').onclick=()=>resetZoom(!chart.classList.contains('big'));
+function focusMode(on){root.classList.toggle('focus',on)}
+function hint(){if(mobile.matches&&wide.matches&&root.classList.contains('expanded')&&!fallback)$('notice').textContent='輕點圖面空白處可收合操作列';}
+
+function updateView(){
+ const fs=!!document.fullscreenElement,expanded=mobile.matches&&(fs||fallback);
+ root.classList.toggle('expanded',expanded);focusMode(false);resetZoom();
+ $('full').textContent=mobile.matches?(expanded?(fs?'退出全螢幕':'退出展開'):(wide.matches?'⛶ 全螢幕':'⛶  橫向全螢幕展示')):'⛶';
+ $('full').setAttribute('aria-label',mobile.matches?$('full').textContent.replace('⛶','').trim():fs?'退出全螢幕':'全螢幕');
+ $('notice').textContent=!expanded?'':!wide.matches?'請將手機橫放，並開啟自動旋轉。':fallback?'此瀏覽器無法隱藏工具列，已展開圖面。':'';
+ if(expanded&&wide.matches&&!fallback&&!sessionHint){hint();sessionHint=true;setTimeout(()=>{if($('notice').textContent.startsWith('輕點'))$('notice').textContent=''},3500)}
+ if(!fs&&locked){try{screen.orientation.unlock()}catch{} locked=false}
+}
+$('full').onclick=async()=>{
+ if(fallback){fallback=false;updateView();return}
+ if(document.fullscreenElement){await document.exitFullscreen();return}
+ try{await root.requestFullscreen()}catch{
+ if(!mobile.matches){alert('請用瀏覽器的全螢幕模式（F11）');return}
+ fallback=true;updateView();return}
+ if(mobile.matches){try{await screen.orientation.lock('landscape');locked=true}catch{}}
+ if(!document.fullscreenElement)updateView()
+};
+for(const q of [wide,mobile])q.addEventListener('change',updateView);
+document.addEventListener('fullscreenchange',updateView);
+$('restore').onclick=()=>focusMode(false);
+chart.addEventListener('click',e=>{
+ if(!mobile.matches||!wide.matches||!root.classList.contains('expanded'))return;
+ if(e.target.closest('[role="button"]'))focusMode(false);
+ else focusMode(!root.classList.contains('focus'))
+});
+updateView();
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key.toLowerCase()==='m'&&!e.repeat)$('toggle').click();
- if(e.key==='Escape')show(current);
+ if(e.key==='Escape'){fallback=false;updateView();show(current)}
  if(['ArrowRight','PageDown',' ','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show((current+(['ArrowRight','PageDown',' '].includes(e.key)?1:2))%3)}
  if(['1','2','3'].includes(e.key))show(Number(e.key)-1);
  if(e.key.toLowerCase()==='f')$('full').click();
 });
-document.querySelector('main').onclick=e=>{if(!e.target.closest('button,svg'))show((current+1)%3)};
+document.querySelector('main').onclick=e=>{if(!mobile.matches&&!e.target.closest('button,svg'))show((current+1)%3)};
 $('pause').onclick=()=>{
  const p=document.body.classList.toggle('paused');
  $('pause').textContent=p?'▶':'Ⅱ';$('pause').title=p?'繼續水流':'暫停水流';$('pause').setAttribute('aria-label',$('pause').title)
