@@ -142,7 +142,7 @@ const scenes=[
  {title:'北送 100 萬噸／日',story:'本例北送 100，內埔圳取 20，餘 80 再供后里第一淨水場 20、后里圳 60。',active:[3,4,5,7],
  flows:[['east',100,1143,230,180],['canal2',20,1027,212,-90],['middle',80,821,235,180],['canal1',60,694,231,180],['hou',20,808,335,90]]},
  {title:'南送 60 萬噸／日',story:'鯉魚潭供后一場 20、豐原場 40。大甲溪高濁度原水另經初沉池處理後送往豐原場。',active:[0,7,8,9],
- flows:[['reservoir',60,217,211,90],['west',60,426,233,0],['houBlue',20,642,298,0],['across',40,821,235,0],['feng',40,1250,310,90]]}
+ flows:[['reservoir',60,217,211,90],['west',60,426,233,0],['houBlue',20,660,297,0],['across',40,821,235,0],['feng',40,1250,310,90]]}
 ];
 pipes.across=['M520 270H605H750H966H1190',green];
 const buttons=[...document.querySelectorAll('nav button')].slice(0,3);
@@ -150,8 +150,8 @@ const buttons=[...document.querySelectorAll('nav button')].slice(0,3);
 const meters=[
  ['B-FM1',375,270,355,299,'鯉魚潭水庫第二原水管，位於水庫至各分支之間。'],
  ['G-FM2',395,325,446,298,'第二原水管通往鯉魚潭淨水場分水井的支線。'],
- ['G-FM4',366,384,440,389,'大甲溪輸水管通往鯉魚潭淨水場快混池的支線。'],
- ['G-FM1',560,325,470,349,'第二原水管分往后里第一淨水場受水池的支管，位於分水井支線分出後。'],
+ ['G-FM4',490,357,530,388,'大甲溪輸水管通往鯉魚潭淨水場快混池的支線。'],
+ ['G-FM1',560,325,572,298,'第二原水管分往后里第一淨水場受水池的支管，位於分水井支線分出後。'],
  ['G-FM3',750,348,809,376,'大甲溪輸水管通往后里第一淨水場受水池的支管，與快混池支線分開計量。'],
  ['E-FM1',605,211,548,207,'大甲溪輸水管分往后里圳的支線。'],
  ['A-FM2',887,270,905,304,'大甲溪輸水管，位於內埔圳分流後、后里端分流前。'],
@@ -227,12 +227,13 @@ function show(i){
  const delay=({east:0,middle:.4,canal2:.4,canal1:.8,hou:.8,reservoir:0,west:.4,houBlue:.8,across:.8,feng:1.2})[key];
  const [d,c]=pipes[key],w=key==='hou'&&i===2?blue:c;
  paths+='<path class="pipe trace" pathLength="1" stroke-dasharray="1" style="animation-delay:'+delay+'s;filter:drop-shadow(0 0 6px '+w+'88)" stroke="'+w+'" stroke-width="11" d="'+d+'"/><path class="pipe run" style="animation-delay:'+(delay+.35)+'s" stroke="#fff" opacity=".84" stroke-dasharray="10 46" stroke-width="4" d="'+d+'"/>';
- marks+='<g style="animation-delay:'+(delay+.22)+'s" transform="translate('+x+' '+y+')"><rect x="-46" y="-21" width="92" height="42" rx="12" fill="'+w+'"/><text class="amt" x="10" y="10">'+n+'</text><path transform="translate(-27 0) rotate('+a+')" d="M-8-10L9 0-8 10Z" fill="#092038"/></g>';
+ const half=key==='houBlue'?40:46;
+ marks+='<g style="animation-delay:'+(delay+.22)+'s" transform="translate('+x+' '+y+')"><rect x="'+(-half)+'" y="-21" width="'+(2*half)+'"  height="42" rx="12" fill="'+w+'"/><text class="amt" x="10" y="10">'+n+'</text><path transform="translate(-27 0) rotate('+a+')" d="M-8-10L9 0-8 10Z" fill="#092038"/></g>';
  }
  for(const [x,y] of [[520,325],[520,270],[605,270],[750,270],[966,270],[1190,270]])paths+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="white" stroke="#264a60" stroke-width="4"/>';
  $('routes').innerHTML=paths;
  $('marks').innerHTML=marks;
- $('routes').insertAdjacentHTML('beforeend','<path class="pipe" stroke="#27e4bf" stroke-width="5" opacity=".6" d="M750 305H710V362H691M659 362H610V368H366V410"/><path class="pipe" stroke="#091d30" stroke-width="11" d="M691 362Q675 336 659 362"/><path class="pipe" stroke="#27e4bf" stroke-width="5" d="M691 362Q675 336 659 362"/><circle cx="750" cy="305" r="7" fill="white" stroke="#264a60" stroke-width="4"/>');
+ $('routes').insertAdjacentHTML('beforeend','<path class="pipe" stroke="#27e4bf" stroke-width="5" opacity=".6" d="M750 305H710V357H691M659 357H366V410"/><path class="pipe" stroke="#091d30" stroke-width="11" d="M691 357Q675 331 659 357"/><path class="pipe" stroke="#27e4bf" stroke-width="5" d="M691 357Q675 331 659 357"/><circle cx="750" cy="305" r="7" fill="white" stroke="#264a60" stroke-width="4"/>');
  drawMeters();
 }
 buttons.forEach((b,i)=>b.onclick=()=>show(i));
