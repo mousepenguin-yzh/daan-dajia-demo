@@ -97,10 +97,76 @@ footer{background:#0e293e;border-top:1px solid #2e5168;font-weight:400;font-size
 @media (orientation:landscape) and (max-width:850px){
  nav button,#full,#toggle,#pause,#zoom{padding-inline:2px;font-size:clamp(11px,1.65vw,14px)}
 }
+#theme{border:1px solid #49677e;color:#d6e5ef;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.38em;padding-inline:.8em}
+#theme:before{content:'☀';font:1.28em/1 Arial;color:#f9d58e}
+.light #theme:before{content:'☾';color:#214765}
+.light body{background:#e1e9e9;color:#18394d}
+.light main,.light header{background:#fffefa;border-color:#c9d9d9}
+.light h1{color:#17384c}
+.light small{color:#516e76;letter-spacing:.14em}
+.light small b{color:#00766f}
+.light nav button,.light #full,.light #toggle,.light #pause,.light #zoom,.light #theme,.light #example,.light #restore{color:#24495e;border-color:#c3d3d6;background:#fffefa}
+.light nav button:hover,.light #theme:hover,.light #toggle:hover,.light #example:hover{box-shadow:none;background:#edf5f2;border-color:#729f9a}
+.light nav button[aria-pressed=true],.light #north[aria-pressed=true],.light #toggle[aria-pressed=true]{background:#116860;color:white;border-color:#116860}
+.light #south[aria-pressed=true]{background:#275f97;color:white;border-color:#275f97}
+.light #example[aria-pressed=true]{background:#fff1d7;color:#774402;border-color:#bd8c41}
+.light :focus-visible{outline:2px solid #b47824;outline-offset:-2px}
+.light svg{background:linear-gradient(165deg,#f9faf6 0%,#edf5f3 56%,#f7f8f2 100%)}
+.light svg>g[stroke="#427b98"]{stroke:#668c89;opacity:.135}
+.light svg>g[stroke="#176088"]{stroke:#afd6dd;opacity:.48}
+.light svg text{fill:#14364b;stroke:#f5f9f6;font-weight:600}
+.light svg .river{fill:#306576;stroke:#dcefee}
+.light #hint,.light svg>text:not(.river){fill:#48636f!important;stroke:#f4f8f5}
+.light svg>g.pipe{stroke:#768c99}
+.light #nodes use{filter:saturate(.78) drop-shadow(0 3px 3px #24495024)}
+.light #nodes .dim{opacity:.66}
+.light #nodes g:is(:hover,.selected,:focus){filter:drop-shadow(0 2px 4px #0c726243)}
+.light #nodes g:is(:hover,.selected,:focus) use{filter:saturate(1.1)}
+.light #nodes g:is(:hover,.selected,:focus) text{fill:#006458}
+.light #routes [stroke="#27e4bf"]{stroke:#007e70}
+.light #routes [stroke="#509fff"]{stroke:#2a63b2}
+.light #routes [stroke="#091d30"]{stroke:#eff6f3}
+.light #routes .trace,.light #routes .run{filter:none!important}
+.light #routes .run{stroke:#fff}
+.light #routes circle{fill:white;stroke:#365e70}
+.light #meters rect{fill:#fffefa;stroke:#789598}
+.light #meters text{fill:#203e52;stroke:none}
+.light #meters>g>path{stroke:#526d78}
+.light #meters>g:is(.on,:hover,:focus) rect{fill:#ffdf9c;stroke:#a97833}
+.light #caption rect,.light #marks>rect{fill:#dbede7;stroke:#96c2b6}
+.light #caption text,.light #marks>text{fill:#104e4a!important;stroke:none}
+.light #caption rect[fill="#493517"]{fill:#fff1d6;stroke:#d5b171}
+.light #caption rect[fill="#493517"]+text{fill:#75450d!important}
+.light #marks>path{stroke:#007e70}
+.light #marks g rect[fill="#27e4bf"]{fill:#007567}
+.light #marks g rect[fill="#509fff"]{fill:#285e9e}
+.light #marks g .amt,.light #marks g path{fill:white;stroke:none}
+.light svg rect[fill="#16415b"]{fill:#244e60}
+.light aside{background:#fffefa;border-color:#c6d6d6;color:#365767}
+.light aside span:first-child i{border-color:#768c99}
+.light aside span:nth-child(2) i{border-color:#007e70!important}
+.light aside span:nth-child(3) i{border-color:#2a63b2!important}
+.light footer{background:#e5efec;color:#1f4050;border-top:1px solid #c5d8d3}
+.light strong{color:#075c57;border-color:#97b8b2}
+.light #count{color:#486575}
+.light #notice:not(:empty){background:#224c60}
+@media (any-pointer:coarse) and (max-width:1100px), (max-width:600px), (max-height:500px) and (max-width:1050px){
+ .light #full{background:#116860;color:white}
+ @media (orientation:portrait){
+  header{position:relative}
+  #theme{position:absolute;top:5px;right:12px;min-height:36px;padding:4px 8px;font-size:14px}
+  h1{font-size:min(20px,5.6vw)}
+ }
+ @media (orientation:landscape){
+  #theme{padding:4px 6px;min-width:35px}
+  #theme span{display:none}
+  #theme:before{font-size:19px}
+ }
+}
 </style>
 <main>
 <header><div><small><b>≋</b> 水源調度示意</small><h1>大安大甲溪聯合運用</h1></div>
-<nav aria-label="調度情境"><button>系統總覽</button><button id="north">大甲溪北送</button><button id="south">鯉魚潭南送</button><button id="example" hidden aria-pressed="false">水理算例</button><button id="toggle" title="流量計位置（M）" aria-pressed="false">顯示流量計</button><button id="pause" aria-label="暫停水流" title="暫停水流">Ⅱ</button><button id="full" title="全螢幕（F）" aria-label="全螢幕">⛶</button><button id="zoom">放大圖面</button></nav></header><div id="notice" role="status"></div><button id="restore">顯示操作列</button><div id="chart">
+<nav aria-label="調度情境"><button>系統總覽</button><button id="north">大甲溪北送</button><button id="south">鯉魚潭南送</button><button id="example" hidden aria-pressed="false">水理算例</button><button id="toggle" title="流量計位置（M）" aria-pressed="false">顯示流量計</button><button id="pause" aria-label="暫停水流" title="暫停水流">Ⅱ</button><button id="full" title="全螢幕（F）" aria-label="全螢幕">⛶</button><button id="zoom">放大圖面</button><button type="button" id="theme">淺色</button></nav></header><div id="notice" role="status"></div><button id="restore">顯示操作列</button><div id="chart">
 <svg viewBox="0 0 1440 560" role="group" aria-label="左側為北，右側為南。鯉魚潭水庫與石岡壩透過聯通管支援灌溉及淨水場。">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dff0f3"/><stop offset=".45" stop-color="#f7fbfb"/><stop offset="1" stop-color="#f2f8f9"/></linearGradient>
@@ -280,6 +346,22 @@ function show(i){
 }
 buttons.forEach((b,i)=>b.onclick=()=>show(i));
 const mobile=matchMedia('(any-pointer:coarse) and (max-width:1100px), (max-width:600px), (max-height:500px) and (max-width:1050px)'),wide=matchMedia('(orientation: landscape)'),root=document.documentElement,chart=$('chart');
+const themeButton=$('theme');
+function applyTheme(){
+ const light=location.hash==='#light';
+ root.classList.toggle('light',light);
+ const label=light?'深色':'淺色';
+ themeButton.innerHTML='<span>'+label+'</span>';
+ themeButton.title='切換至'+label+'版';
+ themeButton.setAttribute('aria-label',themeButton.title);
+}
+themeButton.onclick=()=>{
+ const anchor=root.classList.contains('light')?'#dark':'#light';
+ try{history.replaceState(history.state,'',anchor)}catch{location.hash=anchor}
+ applyTheme();
+};
+window.addEventListener('hashchange',applyTheme);
+applyTheme();
 let fallback=false,locked=false,sessionHint=false;
 function resetZoom(big=false){
  chart.classList.toggle('big',big);
