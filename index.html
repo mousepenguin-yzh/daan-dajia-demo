@@ -102,6 +102,7 @@ footer{background:#0e293e;border-top:1px solid #2e5168;font-weight:400;font-size
 .light #theme:before{content:'☾';color:#214765}
 .light body{background:#e1e9e9;color:#18394d}
 .light main,.light header{background:#fffefa;border-color:#c9d9d9}
+@media(min-width:1101px){.light #full{line-height:1.05;padding-block:.7cqw}}
 .light h1{color:#17384c}
 .light small{color:#516e76;letter-spacing:.14em}
 .light small b{color:#00766f}
@@ -355,7 +356,8 @@ function applyTheme(){
  themeButton.title='切換至'+label+'版';
  themeButton.setAttribute('aria-label',themeButton.title);
 }
-themeButton.onclick=()=>{
+themeButton.onclick=event=>{
+ event.stopPropagation();
  const anchor=root.classList.contains('light')?'#dark':'#light';
  try{history.replaceState(history.state,'',anchor)}catch{location.hash=anchor}
  applyTheme();
